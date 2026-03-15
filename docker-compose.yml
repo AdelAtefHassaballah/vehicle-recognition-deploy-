@@ -1,0 +1,19 @@
+
+services:
+  vehicle-api:
+    build: .
+    container_name: vehicle-recognition
+    ports:
+      - "8000:8000"
+    volumes:
+      # Models folder: your .pt files live here on your machine
+      # and get mounted into the container — no need to rebuild
+      # when you update a model
+      - ./models:/app/models
+
+      # Snapshots saved by the API persist on your machine
+      - ./snapshots:/app/snapshots
+
+      # Database persists between container restarts
+      - ./vehicle_logs.db:/app/vehicle_logs.db
+    restart: unless-stopped
